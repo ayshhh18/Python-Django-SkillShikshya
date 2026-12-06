@@ -1,0 +1,14 @@
+# Installed dependencies and generated Python files
+/SkillShikshyaDjango/
+__pycache__/
+*.py[cod]
+tempCodeRunnerFile.py
+
+# Collected copies of static assets and local configuration
+/learning/staticfiles/
+.env
+.env.*
+!.env.example
+
+# Local SQLite databases (the active project database is PostgreSQL)
+*.sqlite3
