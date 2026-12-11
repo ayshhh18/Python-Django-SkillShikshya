@@ -1,6 +1,8 @@
 from django.contrib import admin
 
-from .models import Record
+from .models import Genre, Record
+
+admin.site.register(Genre)
 
 
 @admin.register(Record)

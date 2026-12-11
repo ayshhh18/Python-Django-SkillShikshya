@@ -3,7 +3,7 @@ from .models import Course, Department, Student
 
 
 class DepartmentSerializer(serializers.ModelSerializer):
-    class Meta:
+    class Meta:  # pyright: ignore[reportIncompatibleVariableOverride]
         model = Department
         fields = ("id", "name")
 
@@ -16,7 +16,7 @@ class DepartmentCountSerializer(DepartmentSerializer):
 
 
 class CourseSerializer(serializers.ModelSerializer):
-    class Meta:
+    class Meta:  # pyright: ignore[reportIncompatibleVariableOverride]
         model = Course
         fields = ("id", "name")
 
@@ -24,7 +24,7 @@ class CourseSerializer(serializers.ModelSerializer):
 class StudentSerializer(serializers.ModelSerializer):
     department = DepartmentSerializer(read_only=True)
 
-    class Meta:
+    class Meta:  # pyright: ignore[reportIncompatibleVariableOverride]
         model = Student
         fields = ("id", "name", "age", "department")
 

@@ -1,6 +1,7 @@
 {
     "python.useEnvironmentsExtension": false,
     "python.defaultInterpreterPath": "${workspaceFolder}\\SkillShikshyaDjango\\Scripts\\python.exe",
+    "python.analysis.extraPaths": ["./learning"],
     "python.terminal.activateEnvironment": true,
     "python.terminal.activateEnvInCurrentTerminal": true,
     "python-envs.terminal.autoActivationType": "command",

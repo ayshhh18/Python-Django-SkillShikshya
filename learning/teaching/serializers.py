@@ -4,6 +4,6 @@ from .models import Teaching
 
 
 class TeachingSerializer(serializers.ModelSerializer):
-    class Meta:
+    class Meta:  # pyright: ignore[reportIncompatibleVariableOverride]
         model = Teaching
         fields = ('id', 'name', 'faculty', 'shift')

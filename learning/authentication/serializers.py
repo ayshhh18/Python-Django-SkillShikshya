@@ -1,4 +1,5 @@
-from django.contrib.auth import get_user_model, password_validation
+from django.contrib.auth import password_validation
+from django.contrib.auth.models import User
 from django.core.exceptions import ValidationError
 from rest_framework import serializers
 
@@ -13,8 +14,8 @@ class LoginSerializer(serializers.Serializer):
 class UserSerializer(serializers.ModelSerializer):
     password = serializers.CharField(write_only=True, trim_whitespace=False)
 
-    class Meta:
-        model = get_user_model()
+    class Meta:  # pyright: ignore[reportIncompatibleVariableOverride]
+        model = User
         fields = ('id', 'username', 'email', 'password')
 
     def validate(self, attrs):
@@ -30,7 +31,7 @@ class UserSerializer(serializers.ModelSerializer):
 
 
 class ProfileSerializer(serializers.ModelSerializer):
-    class Meta:
+    class Meta:  # pyright: ignore[reportIncompatibleVariableOverride]
         model = Profile
         fields = ('id', 'user', 'bio', 'location', 'birth_date', 'contact')
         read_only_fields = ('user',)

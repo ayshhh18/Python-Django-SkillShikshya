@@ -5,7 +5,7 @@ from .models import Student
 
 
 class StudentEnrollmentSerializer(serializers.ModelSerializer):
-    class Meta:
+    class Meta:  # pyright: ignore[reportIncompatibleVariableOverride]
         model = Student
         fields = ('id', 'name', 'age', 'department', 'courses', 'email',
                   'enrollment_date', 'grade', 'address', 'contact')

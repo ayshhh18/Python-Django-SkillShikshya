@@ -36,7 +36,11 @@ class LoginView(APIView):
     def post(self, request):
         serializer = LoginSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
-        user = authenticate(request._request, **serializer.validated_data)
+        credentials = serializer.validated_data
+        assert isinstance(credentials, dict)
+        user = authenticate(
+            request._request, username=credentials['username'], password=credentials['password']
+        )
         if user is None:
             return Response({'message': 'Invalid credentials'}, status=status.HTTP_401_UNAUTHORIZED)
         auth_login(request._request, user)

@@ -1,4 +1,4 @@
-from django.contrib.auth import get_user_model
+from django.contrib.auth.models import User
 from django.test import TestCase
 from django.urls import reverse
 from rest_framework.test import APIClient
@@ -10,8 +10,8 @@ class LessonCRUDTests(TestCase):
     def test_parent_teacher_and_student_crud(self):
         client = APIClient()
         parent_url = reverse('parent_list')
-        self.assertEqual(client.get(parent_url).status_code, 403)
-        client.force_authenticate(get_user_model().objects.create_user('student-tester'))
+        self.assertEqual(client.get(parent_url).status_code, 401)
+        client.force_authenticate(User.objects.create_user('student-tester'))
         department = Department.objects.create(name='Computing')
 
         for resource, data, change in (
@@ -26,7 +26,7 @@ class LessonCRUDTests(TestCase):
                 created = client.post(url, data, format='json')
                 self.assertEqual(created.status_code, 201)
                 pk = created.json()['id']
-                self.assertEqual(client.get(url).json()[0]['id'], pk)
+                self.assertEqual(client.get(url).json()['results'][0]['id'], pk)
                 detail = reverse(f'{resource}_detail', args=[pk])
                 self.assertEqual(client.patch(detail, change, format='json').status_code, 200)
                 key, value = next(iter(change.items()))

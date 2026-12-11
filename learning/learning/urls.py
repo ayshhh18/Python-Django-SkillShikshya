@@ -3,6 +3,9 @@ from django.urls import include, path
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('api/', include('base.urls')),
+    path('base/', include('base.record_urls')),
+    path('generic/', include('generic.urls')),
     path('api/', include('authentication.urls')),
     path('api/', include('organization.urls')),
     path('api/', include('student_management.urls')),

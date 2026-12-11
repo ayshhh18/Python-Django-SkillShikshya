@@ -16,7 +16,7 @@ class OrganizationSerializer(serializers.ModelSerializer):
     name = OrganizationTextField(max_length=100, trim_whitespace=False)
     description = OrganizationTextField(trim_whitespace=False)
 
-    class Meta:
+    class Meta:  # pyright: ignore[reportIncompatibleVariableOverride]
         model = Organization
         fields = ('id', 'name', 'description')
 
@@ -27,7 +27,7 @@ class OrganizationSerializer(serializers.ModelSerializer):
 
 
 class InstructorSerializer(serializers.ModelSerializer):
-    class Meta:
+    class Meta:  # pyright: ignore[reportIncompatibleVariableOverride]
         model = Instructor
         fields = ('id', 'name', 'email', 'organization', 'created_at', 'updated_at')
 
@@ -40,7 +40,7 @@ class OrganizationWithInstructorsSerializer(OrganizationSerializer):
 
 
 class CourseSerializer(serializers.ModelSerializer):
-    class Meta:
+    class Meta:  # pyright: ignore[reportIncompatibleVariableOverride]
         model = Course
         fields = ('id', 'title', 'description', 'duration_weeks', 'fee', 'start_date',
                   'is_active', 'instructor')

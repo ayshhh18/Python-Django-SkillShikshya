@@ -4,6 +4,6 @@ from .models import Parent
 
 
 class ParentSerializer(serializers.ModelSerializer):
-    class Meta:
+    class Meta:  # pyright: ignore[reportIncompatibleVariableOverride]
         model = Parent
         fields = ('id', 'first_name', 'last_name', 'address', 'student_name')

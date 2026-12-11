@@ -3,6 +3,7 @@ from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from rest_framework import generics
 from rest_framework.decorators import api_view
+from rest_framework.permissions import IsAuthenticatedOrReadOnly
 from rest_framework.views import APIView
 
 from .models import Course, Instructor, Organization
@@ -34,6 +35,7 @@ class OrganizationList(APIView):
         if not serializer.is_valid():
             return organization_errors(serializer)
         organization = serializer.save()
+        assert isinstance(organization, Organization)
         return JsonResponse({
             'message': 'Organization created successfully',
             'organization_id': organization.pk,
@@ -134,6 +136,7 @@ class CourseList(APIView):
         serializer = CourseSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         course = serializer.save()
+        assert isinstance(course, Course)
         return JsonResponse({
             'message': 'Course created successfully',
             'course_id': course.pk,
@@ -144,3 +147,7 @@ class CourseList(APIView):
 class CourseDetail(generics.RetrieveUpdateDestroyAPIView):
     queryset = Course.objects.all()
     serializer_class = CourseSerializer
+
+
+class ListCreateOrganization(OrganizationWithInstructorsList):
+    permission_classes = [IsAuthenticatedOrReadOnly]
